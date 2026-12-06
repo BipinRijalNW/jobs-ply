@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Review applicant — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="mb-4"><a class="link-brand small" href="{% url 'applicants' application.job.slug %}">← Back to applicants</a></div>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="stat-card mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3">
+          <div>
+            <div class="job-meta mb-1">{{ application.job.title }}</div>
+            <h1 class="h2 mb-2">{{ application.applicant.get_full_name|default:application.applicant.email }}</h1>
+            <div class="small text-secondary">{{ application.applicant.email }}{% if application.applicant.seeker_profile.location %} · {{ application.applicant.seeker_profile.location }}{% endif %}</div>
+          </div>
+          <span class="badge-status status-{{ application.status }}">{{ application.get_status_display }}</span>
+        </div>
+        <hr class="my-4">
+        <h2 class="h5">Cover letter</h2>
+        {% if application.cover_letter %}<div class="text-secondary">{{ application.cover_letter|linebreaks }}</div>{% else %}<p class="text-secondary mb-0">No cover letter.</p>{% endif %}
+        <div class="mt-4"><a class="btn btn-outline-brand" href="{% url 'download_resume' application.pk %}">Download resume</a></div>
+      </div>
+      <div class="stat-card">
+        <h2 class="h5 mb-3">Timeline</h2>
+        <ul class="timeline">
+          {% for event in events %}
+            <li><div class="fw-semibold">{{ event.get_to_status_display }}</div><div class="timeline-date">{{ event.created_at|date:"M j, Y · H:i" }}</div>{% if event.note %}<div class="small text-secondary mt-1">{{ event.note }}</div>{% endif %}</li>
+          {% empty %}
+            <li><div class="fw-semibold">Submitted</div><div class="timeline-date">{{ application.applied_at|date:"M j, Y" }}</div></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="stat-card mb-4">
+        <h2 class="h5 mb-3">Move application</h2>
+        {% if status_form.fields.status.choices %}
+          <form method="post" action="{% url 'update_status' application.pk %}">
+            {% csrf_token %}
+            {% include "partials/_form.html" with form=status_form %}
+            <button class="btn btn-brand w-100" type="submit">Update status</button>
+          </form>
+        {% else %}
+          <p class="small text-secondary mb-0">This application is closed. No further status changes are possible.</p>
+        {% endif %}
+      </div>
+      <div class="stat-card">
+        <h2 class="h5 mb-3">Private notes</h2>
+        <form method="post" action="{% url 'update_notes' application.pk %}">
+          {% csrf_token %}
+          {% include "partials/_form.html" with form=notes_form %}
+          <button class="btn btn-outline-brand w-100" type="submit">Save notes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

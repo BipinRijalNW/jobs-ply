@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ application.job.title }} — application{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="mb-4"><a class="link-brand small" href="{% url 'my_applications' %}">← Back to applications</a></div>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="stat-card mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3">
+          <div>
+            <div class="job-meta mb-1">{{ application.job.company.name }} · {{ application.job.location }}</div>
+            <h1 class="h2 mb-2">{{ application.job.title }}</h1>
+            <span class="badge-status status-{{ application.status }}">{{ application.get_status_display }}</span>
+          </div>
+          <div class="text-md-end small text-secondary">
+            <div>Applied {{ application.applied_at|date:"M j, Y" }}</div>
+            <div>Last update {{ application.updated_at|date:"M j, Y" }}</div>
+          </div>
+        </div>
+        <hr class="my-4">
+        <h2 class="h5">Your cover letter</h2>
+        {% if application.cover_letter %}
+          <div class="text-secondary">{{ application.cover_letter|linebreaks }}</div>
+        {% else %}
+          <p class="text-secondary mb-0">No cover letter was added.</p>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-outline-brand" href="{% url 'download_resume' application.pk %}">Download submitted resume</a>
+          {% if not application.is_terminal %}
+            <form method="post" action="{% url 'withdraw_application' application.pk %}" onsubmit="return confirm('Withdraw this application?');">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger" type="submit">Withdraw application</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="stat-card">
+        <h2 class="h5 mb-3">Application timeline</h2>
+        <ul class="timeline">
+          {% for event in events %}
+            <li>
+              <div class="fw-semibold">{{ event.get_to_status_display }}</div>
+              <div class="timeline-date">{{ event.created_at|date:"M j, Y · H:i" }}</div>
+              {% if event.note %}<div class="small text-secondary mt-1">{{ event.note }}</div>{% endif %}
+            </li>
+          {% empty %}
+            <li><div class="fw-semibold">Submitted</div><div class="timeline-date">{{ application.applied_at|date:"M j, Y" }}</div></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

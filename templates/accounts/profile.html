@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Your profile — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+    <div>
+      <div class="eyebrow mb-2">Job seeker</div>
+      <h1 class="h2 mb-1">Your profile</h1>
+      <p class="text-secondary mb-0">A complete profile makes every application stronger.</p>
+    </div>
+    <a class="btn btn-outline-brand" href="{% url 'seeker_dashboard' %}">Back to dashboard</a>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="stat-card">
+        <h2 class="h5 mb-3">Profile details</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form.html" %}
+          <button class="btn btn-brand" type="submit">Save profile</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="stat-card mb-4">
+        <h2 class="h5 mb-1">Resume</h2>
+        <p class="small text-secondary">Employers see the resume you send with each application.</p>
+        {% if profile.resume_file %}
+          <div class="border rounded-3 p-3 mb-3">
+            <div class="fw-semibold text-truncate">{{ profile.resume_original_name|default:"Resume on file" }}</div>
+            <div class="small text-secondary">Updated {{ profile.resume_updated_at|date:"M j, Y" }}</div>
+          </div>
+          <a class="btn btn-outline-brand w-100" href="{% url 'resume' %}">Replace resume</a>
+        {% else %}
+          <div class="empty-state py-4 mb-3">
+            <div class="empty-icon">CV</div>
+            <div class="fw-semibold">No resume yet</div>
+            <div class="small text-secondary">Upload a PDF or DOCX to apply.</div>
+          </div>
+          <a class="btn btn-brand w-100" href="{% url 'resume' %}">Upload resume</a>
+        {% endif %}
+      </div>
+      <div class="stat-card">
+        <h2 class="h5 mb-2">Profile checklist</h2>
+        <ul class="list-unstyled small mb-0">
+          <li class="d-flex justify-content-between py-1"><span>Headline</span><span>{% if profile.headline %}✓{% else %}—{% endif %}</span></li>
+          <li class="d-flex justify-content-between py-1"><span>Location</span><span>{% if profile.location %}✓{% else %}—{% endif %}</span></li>
+          <li class="d-flex justify-content-between py-1"><span>Bio</span><span>{% if profile.bio %}✓{% else %}—{% endif %}</span></li>
+          <li class="d-flex justify-content-between py-1"><span>Resume</span><span>{% if profile.resume_file %}✓{% else %}—{% endif %}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

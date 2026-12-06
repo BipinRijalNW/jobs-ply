@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Browse jobs — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+    <div>
+      <div class="eyebrow mb-2">Open roles</div>
+      <h1 class="h2 mb-1">Find your next role</h1>
+      <p class="text-secondary mb-0">{{ total }} open role{{ total|pluralize }} across JobsPly.</p>
+    </div>
+    {% if not user.is_authenticated %}
+      <a class="btn btn-outline-brand" href="{% url 'register_seeker' %}">Create a seeker account</a>
+    {% endif %}
+  </div>
+
+  <form class="filter-bar p-3 p-lg-4 mb-4" method="get">
+    <div class="row g-3 align-items-end">
+      <div class="col-lg-4">
+        <label class="form-label" for="{{ form.q.id_for_label }}">Search</label>
+        {{ form.q }}
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <label class="form-label" for="{{ form.location.id_for_label }}">Location</label>
+        {{ form.location }}
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <label class="form-label" for="{{ form.employment_type.id_for_label }}">Job type</label>
+        {{ form.employment_type }}
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <label class="form-label" for="{{ form.remote_type.id_for_label }}">Work mode</label>
+        {{ form.remote_type }}
+      </div>
+      <div class="col-md-4 col-lg-2">
+        <label class="form-label" for="{{ form.category.id_for_label }}">Category</label>
+        {{ form.category }}
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-brand" type="submit">Apply filters</button>
+        <a class="btn btn-outline-secondary" href="{% url 'job_list' %}">Clear</a>
+      </div>
+    </div>
+  </form>
+
+  {% if jobs %}
+    <div class="row g-3">
+      {% for job in jobs %}
+        <div class="col-md-6 col-xl-4">{% include "partials/_job_card.html" %}</div>
+      {% endfor %}
+    </div>
+    {% include "partials/_pagination.html" %}
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">0</div>
+      <h2 class="h5">No roles match these filters</h2>
+      <p class="text-secondary mb-3">Try a broader search or clear the filters.</p>
+      <a class="btn btn-brand" href="{% url 'job_list' %}">Clear filters</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

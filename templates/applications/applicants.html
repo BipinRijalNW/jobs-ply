@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Applicants — {{ job.title }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="mb-4"><a class="link-brand small" href="{% url 'employer_job_list' %}">← Back to my jobs</a></div>
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+    <div>
+      <div class="eyebrow mb-2">Applicants</div>
+      <h1 class="h2 mb-1">{{ job.title }}</h1>
+      <p class="text-secondary mb-0">{{ applications|length }} application{{ applications|length|pluralize }} · {{ job.location }}</p>
+    </div>
+    <span class="badge-status status-{{ job.status }}">{{ job.get_status_display }}</span>
+  </div>
+  <form class="filter-bar p-3 mb-4" method="get">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label" for="status">Filter by status</label>
+        <select class="form-select" id="status" name="status" onchange="this.form.submit()">
+          <option value="">All statuses</option>
+          {% for value, label in statuses %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3"><a class="btn btn-outline-secondary" href="{% url 'applicants' job.slug %}">Clear</a></div>
+    </div>
+  </form>
+  {% if applications %}
+    <div class="table-responsive stat-card p-0">
+      <table class="table table-clean align-middle mb-0">
+        <thead><tr><th class="ps-3">Applicant</th><th>Applied</th><th>Status</th><th class="text-end pe-3">Action</th></tr></thead>
+        <tbody>
+          {% for application in applications %}
+            <tr>
+              <td class="ps-3">
+                <div class="fw-semibold">{{ application.applicant.get_full_name|default:application.applicant.email }}</div>
+                <div class="small text-secondary">{{ application.applicant.email }}</div>
+              </td>
+              <td class="small text-secondary">{{ application.applied_at|date:"M j, Y" }}</td>
+              <td><span class="badge-status status-{{ application.status }}">{{ application.get_status_display }}</span></td>
+              <td class="text-end pe-3">
+                <div class="d-inline-flex gap-1">
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'download_resume' application.pk %}">Resume</a>
+                  <a class="btn btn-sm btn-outline-brand" href="{% url 'employer_application_detail' application.pk %}">Review</a>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state"><div class="empty-icon">0</div><h2 class="h5">No applications yet</h2><p class="text-secondary mb-3">Share the listing to get the first applicant.</p>{% if job.is_open %}<a class="btn btn-outline-brand" href="{{ job.get_absolute_url }}">View public listing</a>{% else %}<span class="small text-secondary">This job is closed.</span>{% endif %}</div>
+  {% endif %}
+</div>
+{% endblock %}

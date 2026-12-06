@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="auth-card mx-auto">
+        <div class="eyebrow mb-2">{% if role == "seeker" %}For job seekers{% else %}For employers{% endif %}</div>
+        <h1 class="h3 mb-1">{{ title }}</h1>
+        <p class="text-secondary small mb-4">
+          {% if role == "seeker" %}
+            Build a profile, upload one resume, and apply to roles in a few clicks.
+          {% else %}
+            Create a company profile, post roles, and manage every applicant in one place.
+          {% endif %}
+        </p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form.html" %}
+          <button class="btn btn-brand w-100" type="submit">Create account</button>
+        </form>
+        <p class="small text-secondary mt-4 mb-0">
+          {% if role == "seeker" %}
+            Hiring instead? <a class="link-brand" href="{% url 'register_employer' %}">Create an employer account</a>.
+          {% else %}
+            Looking for work? <a class="link-brand" href="{% url 'register_seeker' %}">Create a seeker account</a>.
+          {% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

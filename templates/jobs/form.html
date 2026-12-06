@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="mb-4">
+        <a class="link-brand small" href="{% url 'employer_job_list' %}">← Back to my jobs</a>
+      </div>
+      <div class="stat-card">
+        <h1 class="h2 mb-1">{{ title }}</h1>
+        <p class="text-secondary small mb-4">Save a draft first, then publish when the role is ready.</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form.html" %}
+          <div class="d-flex gap-2">
+            <button class="btn btn-brand" type="submit">Save job</button>
+            <a class="btn btn-outline-secondary" href="{% url 'employer_job_list' %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

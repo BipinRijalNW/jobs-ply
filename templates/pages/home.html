@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}JobsPly — find work that fits{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-end g-5">
+      <div class="col-lg-7">
+        <div class="eyebrow mb-3">Job application management</div>
+        <h1>Find work that fits. Keep every application in one place.</h1>
+        <p class="lead mt-4 mb-0">
+          JobsPly helps job seekers discover roles, apply with a resume, and follow every
+          status change. Employers post roles and manage applicants without spreadsheets.
+        </p>
+      </div>
+      <div class="col-lg-5">
+        <form class="search-panel" method="get" action="{% url 'job_list' %}">
+          <div class="mb-3">
+            <label class="form-label" for="home-q">Search roles</label>
+            <input class="form-control" id="home-q" name="q" placeholder="Job title, company, or keyword">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="home-location">Location</label>
+            <input class="form-control" id="home-location" name="location" placeholder="City or region">
+          </div>
+          <button class="btn btn-brand w-100" type="submit">Search jobs</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="eyebrow mb-2">Fresh roles</div>
+        <h2 class="h3 mb-0">Latest opportunities</h2>
+      </div>
+      <a class="link-brand" href="{% url 'job_list' %}">View all jobs →</a>
+    </div>
+    {% if jobs %}
+      <div class="row g-3">
+        {% for job in jobs %}
+          <div class="col-md-6 col-xl-4">{% include "partials/_job_card.html" %}</div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">JP</div>
+        <h3 class="h5">No live roles yet</h3>
+        <p class="text-secondary mb-3">New roles will appear here as soon as employers publish them.</p>
+        <a class="btn btn-brand" href="{% url 'company_list' %}">Browse companies</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="eyebrow mb-2">Teams hiring</div>
+        <h2 class="h3 mb-0">Companies on JobsPly</h2>
+      </div>
+      <a class="link-brand" href="{% url 'company_list' %}">View companies →</a>
+    </div>
+    <div class="row g-3">
+      {% for company in companies %}
+        <div class="col-md-6 col-xl-3">
+          <a class="text-decoration-none" href="{{ company.get_absolute_url }}">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="company-avatar">{{ company.initials }}</span>
+                <div>
+                  <div class="fw-bold text-dark">{{ company.name }}</div>
+                  <div class="small text-secondary">{{ company.location|default:"Location not set" }}</div>
+                </div>
+              </div>
+              <div class="small text-secondary">{{ company.open_jobs }} open role{{ company.open_jobs|pluralize }}</div>
+            </div>
+          </a>
+        </div>
+      {% empty %}
+        <div class="col-12"><div class="empty-state"><h3 class="h5">No companies yet</h3><p class="text-secondary mb-0">Company profiles will appear here.</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-4">
+        <div class="eyebrow mb-2">How it works</div>
+        <h2 class="h3">A calmer application process.</h2>
+        <p class="text-secondary">No lost emails. No “where did I apply?” spreadsheet. One clear record from first click to final decision.</p>
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-3">
+          <div class="col-md-4"><div class="stat-card h-100"><div class="stat-value">01</div><h3 class="h6 mt-2">Find</h3><p class="small text-secondary mb-0">Search by role, location, work mode, and category.</p></div></div>
+          <div class="col-md-4"><div class="stat-card h-100"><div class="stat-value">02</div><h3 class="h6 mt-2">Apply</h3><p class="small text-secondary mb-0">Send your profile resume with a short, focused cover letter.</p></div></div>
+          <div class="col-md-4"><div class="stat-card h-100"><div class="stat-value">03</div><h3 class="h6 mt-2">Track</h3><p class="small text-secondary mb-0">See every status change and keep your next step visible.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="p-4 p-lg-5 bg-white border rounded-3 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
+      <div>
+        <div class="eyebrow mb-2">For employers</div>
+        <h2 class="h3 mb-1">Post a role. See the shortlist.</h2>
+        <p class="text-secondary mb-0">Create a company profile, publish a job, and move applicants through a clear status workflow.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-brand text-nowrap" href="{% url 'register_employer' %}">Start hiring</a>
+        <a class="btn btn-outline-brand text-nowrap" href="{% url 'register_seeker' %}">Find work</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

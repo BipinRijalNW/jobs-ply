@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My jobs — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+    <div>
+      <div class="eyebrow mb-2">Employer</div>
+      <h1 class="h2 mb-1">My jobs</h1>
+      <p class="text-secondary mb-0">{{ company.name }}</p>
+    </div>
+    <a class="btn btn-brand" href="{% url 'employer_job_create' %}">Post a job</a>
+  </div>
+  {% if jobs %}
+    <div class="table-responsive stat-card p-0">
+      <table class="table table-clean align-middle mb-0">
+        <thead><tr><th class="ps-3">Role</th><th>Status</th><th>Applicants</th><th>Created</th><th class="text-end pe-3">Actions</th></tr></thead>
+        <tbody>
+          {% for job in jobs %}
+            <tr>
+              <td class="ps-3">
+                <div class="fw-semibold">{{ job.title }}</div>
+                <div class="small text-secondary">{{ job.location }} · {{ job.get_employment_type_display }}</div>
+              </td>
+              <td><span class="badge-status status-{{ job.status }}">{{ job.get_status_display }}</span></td>
+              <td><a class="link-brand" href="{% url 'applicants' job.slug %}">{{ job.applicant_count }}</a></td>
+              <td class="small text-secondary">{{ job.created_at|date:"M j, Y" }}</td>
+              <td class="text-end pe-3">
+                <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'employer_job_edit' job.slug %}">Edit</a>
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'employer_job_preview' job.slug %}">Preview</a>
+                  {% if job.status == "draft" %}
+                    <form method="post" action="{% url 'employer_job_publish' job.slug %}">{% csrf_token %}<button class="btn btn-sm btn-brand" type="submit">Publish</button></form>
+                  {% elif job.status == "published" %}
+                    <form method="post" action="{% url 'employer_job_close' job.slug %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">Close</button></form>
+                  {% endif %}
+                  <a class="btn btn-sm btn-outline-brand" href="{% url 'applicants' job.slug %}">Applicants</a>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">+</div>
+      <h2 class="h5">No job posts yet</h2>
+      <p class="text-secondary mb-3">Create your first role and start receiving applications.</p>
+      <a class="btn btn-brand" href="{% url 'employer_job_create' %}">Post your first job</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

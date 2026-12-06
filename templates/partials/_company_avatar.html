@@ -1,0 +1,5 @@
+{% if company.logo %}
+  <img src="{{ company.logo.url }}" alt="{{ company.name }} logo" class="company-avatar{% if size == 'lg' %} company-avatar-lg{% endif %}" style="object-fit: cover;">
+{% else %}
+  <span class="company-avatar{% if size == 'lg' %} company-avatar-lg{% endif %}">{{ company.initials }}</span>
+{% endif %}

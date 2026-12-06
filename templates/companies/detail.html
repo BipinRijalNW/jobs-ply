@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ company.name }} — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="stat-card mb-4">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-4">
+      {% include "partials/_company_avatar.html" with company=company size="lg" %}
+      <div class="flex-grow-1">
+        <h1 class="h2 mb-1">{{ company.name }}</h1>
+        <div class="text-secondary">{{ company.industry|default:"Company" }}{% if company.location %} · {{ company.location }}{% endif %}{% if company.size %} · {{ company.get_size_display }}{% endif %}</div>
+      </div>
+      {% if company.website %}<a class="btn btn-outline-brand" href="{{ company.website }}" target="_blank" rel="noopener">Visit website</a>{% endif %}
+    </div>
+    {% if company.description %}<p class="text-secondary mt-4 mb-0">{{ company.description|linebreaks }}</p>{% endif %}
+  </div>
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <h2 class="h4 mb-0">Open roles</h2>
+    <a class="link-brand" href="{% url 'job_list' %}">All jobs →</a>
+  </div>
+  {% if jobs %}
+    <div class="row g-3">
+      {% for job in jobs %}<div class="col-md-6 col-xl-4">{% include "partials/_job_card.html" %}</div>{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><div class="empty-icon">0</div><h3 class="h5">No open roles right now</h3><p class="text-secondary mb-0">Check back later or browse other companies.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

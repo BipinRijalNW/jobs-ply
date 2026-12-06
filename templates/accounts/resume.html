@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Upload resume — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="stat-card">
+        <div class="eyebrow mb-2">Resume</div>
+        <h1 class="h3 mb-1">Upload your resume</h1>
+        <p class="text-secondary small mb-4">PDF or DOCX, up to 5 MB. Your resume is stored privately and only shared with employers you apply to.</p>
+        {% if profile.resume_file %}
+          <div class="alert alert-light border small">
+            Current file: <strong>{{ profile.resume_original_name|default:"Resume on file" }}</strong>
+          </div>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form.html" %}
+          <div class="d-flex gap-2">
+            <button class="btn btn-brand" type="submit">Upload resume</button>
+            <a class="btn btn-outline-secondary" href="{% url 'profile' %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

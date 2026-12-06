@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Company profile — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="mb-4">
+        <a class="link-brand small" href="{% url 'employer_dashboard' %}">← Back to dashboard</a>
+      </div>
+      <div class="stat-card">
+        <h1 class="h2 mb-1">Company profile</h1>
+        <p class="text-secondary small mb-4">This is what job seekers see when they open your company page.</p>
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form.html" %}
+          <button class="btn btn-brand" type="submit">Save company</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

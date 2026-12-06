@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Log in — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="auth-card mx-auto">
+        <div class="eyebrow mb-2">Welcome back</div>
+        <h1 class="h3 mb-1">Log in to JobsPly</h1>
+        <p class="text-secondary small mb-4">Track applications, review candidates, and keep moving.</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form.html" %}
+          <button class="btn btn-brand w-100" type="submit">Log in</button>
+        </form>
+        <div class="d-flex justify-content-between small mt-4">
+          <a class="link-brand" href="{% url 'register_seeker' %}">Create a seeker account</a>
+          <a class="link-brand" href="{% url 'register_employer' %}">Create an employer account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

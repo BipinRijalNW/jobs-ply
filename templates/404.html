@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Page not found — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="empty-state mx-auto" style="max-width: 640px;">
+    <div class="empty-icon">404</div>
+    <h1 class="h3">That page does not exist.</h1>
+    <p class="text-secondary mb-3">The link may be broken or the role may have closed.</p>
+    <a class="btn btn-brand" href="{% url 'job_list' %}">Browse jobs</a>
+  </div>
+</div>
+{% endblock %}

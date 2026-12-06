@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: jobs-ply
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: jobs-ply.onrender.com
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://jobs-ply.onrender.com
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true

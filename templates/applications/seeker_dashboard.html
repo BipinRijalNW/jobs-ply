@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+    <div>
+      <div class="eyebrow mb-2">Job seeker</div>
+      <h1 class="h2 mb-1">Welcome back{% if user.first_name %}, {{ user.first_name }}{% endif %}.</h1>
+      <p class="text-secondary mb-0">Here is where your applications stand.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-brand" href="{% url 'profile' %}">Edit profile</a>
+      <a class="btn btn-brand" href="{% url 'job_list' %}">Find jobs</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-value">{{ counts.total }}</div><div class="stat-label">Applications</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-value">{{ counts.active }}</div><div class="stat-label">In progress</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-value">{{ counts.interviews }}</div><div class="stat-label">Interviews</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-value">{{ counts.offers }}</div><div class="stat-label">Offers</div></div></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Recent applications</h2>
+          <a class="link-brand small" href="{% url 'my_applications' %}">View all →</a>
+        </div>
+        {% if recent %}
+          <div class="table-responsive">
+            <table class="table table-clean align-middle mb-0">
+              <thead><tr><th>Role</th><th>Company</th><th>Status</th><th>Applied</th></tr></thead>
+              <tbody>
+                {% for application in recent %}
+                  <tr>
+                    <td><a class="link-brand" href="{% url 'application_detail' application.pk %}">{{ application.job.title }}</a></td>
+                    <td class="small text-secondary">{{ application.job.company.name }}</td>
+                    <td><span class="badge-status status-{{ application.status }}">{{ application.get_status_display }}</span></td>
+                    <td class="small text-secondary">{{ application.applied_at|date:"M j" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-state py-4">
+            <div class="empty-icon">0</div>
+            <div class="fw-semibold">You have not applied to anything yet.</div>
+            <a class="btn btn-brand mt-3" href="{% url 'job_list' %}">Find roles</a>
+          </div>
+        {% endif %}
+      </div>
+      <div class="stat-card mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Recommended for you</h2>
+          <a class="link-brand small" href="{% url 'job_list' %}">Browse all →</a>
+        </div>
+        {% if recommended %}
+          <div class="list-group list-group-flush">
+            {% for job in recommended %}
+              <a class="list-group-item list-group-item-action px-0 d-flex justify-content-between align-items-center gap-3" href="{{ job.get_absolute_url }}">
+                <div class="min-w-0">
+                  <div class="fw-semibold text-truncate">{{ job.title }}</div>
+                  <div class="small text-secondary text-truncate">{{ job.company.name }} · {{ job.location }} · {{ job.get_employment_type_display }}</div>
+                </div>
+                <div class="text-end flex-shrink-0">
+                  <div class="job-salary small">{{ job.salary_display }}</div>
+                  <div class="small link-brand">View →</div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="small text-secondary mb-0">No recommendations yet. Browse all open roles.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="stat-card mb-4">
+        <h2 class="h6 text-uppercase text-secondary mb-3">Profile strength</h2>
+        <div class="d-flex align-items-center justify-content-between mb-2"><span class="fw-semibold">{{ completeness }}%</span><span class="small text-secondary">complete</span></div>
+        <div class="progress" role="progressbar" aria-valuenow="{{ completeness }}" aria-valuemin="0" aria-valuemax="100" style="height: 8px;">
+          <div class="progress-bar" style="width: {{ completeness }}%; background: var(--accent);"></div>
+        </div>
+        <ul class="list-unstyled small mt-3 mb-0">
+          <li class="d-flex justify-content-between py-1"><span>Headline</span><span>{% if profile.headline %}✓{% else %}—{% endif %}</span></li>
+          <li class="d-flex justify-content-between py-1"><span>Location</span><span>{% if profile.location %}✓{% else %}—{% endif %}</span></li>
+          <li class="d-flex justify-content-between py-1"><span>Bio</span><span>{% if profile.bio %}✓{% else %}—{% endif %}</span></li>
+          <li class="d-flex justify-content-between py-1"><span>Resume</span><span>{% if profile.resume_file %}✓{% else %}—{% endif %}</span></li>
+        </ul>
+        <a class="btn btn-outline-brand w-100 mt-3" href="{% url 'profile' %}">{% if completeness < 100 %}Complete profile{% else %}Edit profile{% endif %}</a>
+      </div>
+      <div class="stat-card">
+        <h2 class="h6 text-uppercase text-secondary mb-3">Quick links</h2>
+        <div class="d-grid gap-2">
+          <a class="btn btn-outline-secondary text-start" href="{% url 'saved_jobs' %}">Saved jobs</a>
+          <a class="btn btn-outline-secondary text-start" href="{% url 'resume' %}">Resume</a>
+          <a class="btn btn-outline-secondary text-start" href="{% url 'my_applications' %}">All applications</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

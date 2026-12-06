@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Companies — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="mb-4">
+    <div class="eyebrow mb-2">Hiring teams</div>
+    <h1 class="h2 mb-1">Companies on JobsPly</h1>
+    <p class="text-secondary mb-0">Explore teams with open roles.</p>
+  </div>
+  <div class="row g-3">
+    {% for company in companies %}
+      <div class="col-md-6 col-lg-4">
+        <a class="text-decoration-none" href="{{ company.get_absolute_url }}">
+          <div class="stat-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              {% include "partials/_company_avatar.html" with company=company %}
+              <div>
+                <div class="fw-bold text-dark">{{ company.name }}</div>
+                <div class="small text-secondary">{{ company.location|default:"Location not set" }}</div>
+              </div>
+            </div>
+            <p class="small text-secondary mb-3">{{ company.description|default:"Company profile on JobsPly."|truncatewords:22 }}</p>
+            <div class="small fw-semibold text-brand">{{ company.open_jobs }} open role{{ company.open_jobs|pluralize }} →</div>
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <div class="col-12"><div class="empty-state"><h2 class="h5">No companies yet</h2><p class="text-secondary mb-0">Company profiles will appear here.</p></div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Access denied — JobsPly{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="empty-state mx-auto" style="max-width: 640px;">
+    <div class="empty-icon">403</div>
+    <h1 class="h3">You do not have access to this page.</h1>
+    <p class="text-secondary mb-3">If you think this is a mistake, check that you are signed in with the right account.</p>
+    <a class="btn btn-brand" href="{% url 'home' %}">Back to home</a>
+  </div>
+</div>
+{% endblock %}

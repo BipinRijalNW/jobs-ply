@@ -1,0 +1,24 @@
+<div class="job-card">
+  <div class="card-body d-flex flex-column h-100">
+    <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+      <div class="d-flex align-items-center gap-3 min-w-0">
+        {% include "partials/_company_avatar.html" with company=job.company %}
+        <div class="min-w-0">
+          <a class="job-title d-block text-dark text-decoration-none text-truncate" href="{{ job.get_absolute_url }}">{{ job.title }}</a>
+          <div class="job-meta text-truncate">{{ job.company.name }}</div>
+        </div>
+      </div>
+      <span class="badge rounded-pill text-bg-light border">{{ job.get_remote_type_display }}</span>
+    </div>
+    <div class="job-meta mb-3">
+      {{ job.location }} · {{ job.get_employment_type_display }} · {{ job.get_category_display }}
+    </div>
+    <div class="mt-auto d-flex justify-content-between align-items-end gap-3">
+      <div>
+        <div class="job-salary">{{ job.salary_display }}</div>
+        <div class="job-meta small">Posted {{ job.published_at|date:"M j" }}</div>
+      </div>
+      <a class="btn btn-sm btn-outline-brand" href="{{ job.get_absolute_url }}">View role</a>
+    </div>
+  </div>
+</div>
